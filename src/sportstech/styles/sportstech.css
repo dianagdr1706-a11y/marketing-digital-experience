@@ -1,0 +1,21 @@
+.st-shell {
+  min-height: 100vh;
+  background-color: var(--st-night);
+  color: var(--st-text);
+  font-family: var(--font-st-body);
+}
+
+.st-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-4) var(--sp-6);
+  border-bottom: 1px solid var(--st-line);
+  background: var(--st-night-deep);
+}
+
+.st-stage {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--sp-8) var(--sp-6);
+}

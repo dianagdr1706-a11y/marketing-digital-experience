@@ -1,0 +1,25 @@
+.bq-shell {
+  min-height: 100vh;
+  background-color: var(--bq-paper);
+  background-image:
+    radial-gradient(rgba(29, 26, 22, 0.045) 1px, transparent 0),
+    linear-gradient(to bottom, transparent 31px, rgba(216, 206, 189, 0.35) 32px);
+  background-size: 24px 24px, 100% 32px;
+  color: var(--bq-ink);
+  font-family: var(--font-bq-body);
+}
+
+.bq-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-4) var(--sp-6);
+  border-bottom: 1px solid var(--bq-paper-rule);
+  background: var(--bq-paper-elevated);
+}
+
+.bq-stage {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--sp-8) var(--sp-6);
+}

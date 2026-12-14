@@ -1,0 +1,86 @@
+:root {
+  /* Modular spacing scale (multiples of 4px / 8px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+
+  /* Modular type scale (1.25 Major Third) */
+  --ts-xs: 0.8rem;
+  --ts-sm: 0.9rem;
+  --ts-base: 1rem;
+  --ts-md: 1.25rem;
+  --ts-lg: 1.563rem;
+  --ts-xl: 1.953rem;
+  --ts-2xl: clamp(2.1rem, 3.6vw, 3.05rem);
+  --ts-3xl: clamp(2.6rem, 6vw, 4.75rem);
+  --ts-giant: clamp(3.2rem, 9vw, 7.5rem);
+
+  /* =========================================================
+     PROYECTO 1 · BUYER QUEST ("Libreta de estrategia premium")
+     ========================================================= */
+  --bq-paper: #f7f3eb;
+  --bq-paper-alt: #efe9dc;
+  --bq-paper-elevated: #fcfaf5;
+  --bq-paper-rule: #d8cebd;
+  --bq-paper-border: #c5b9a3;
+
+  --bq-ink: #1d1a16;
+  --bq-ink-secondary: #4a4339;
+  --bq-ink-muted: #5c5449;
+
+  /* Dusty pastel surfaces ONLY (never for text) */
+  --bq-stage-reconocimiento: #d8e4d7; /* Salvia empolvado */
+  --bq-stage-consideracion: #f2ddd0;  /* Durazno empolvado */
+  --bq-stage-decision: #e2dfd7;       /* Piedra cálida / lino */
+  --bq-stage-retencion: #d5e3eb;      /* Cielo empolvado */
+  --bq-stage-fidelizacion: #f3e7c6;   /* Mantequilla */
+
+  --bq-funnel-tofu: #d8e4d7;
+  --bq-funnel-mofu: #f2ddd0;
+  --bq-funnel-bofu: #f3e7c6;
+
+  /* Only intense accent: Teacher's Red Pen */
+  --bq-red-pen: #b8242a;
+  --bq-red-pen-soft: #f6e1e2;
+  --bq-gold-secret: #9c7422;
+  --bq-gold-soft: #f7eed6;
+  --bq-ok: #256141;
+
+  --font-bq-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-bq-body: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-bq-hand: 'Caveat Variable', cursive;
+
+  /* =========================================================
+     PROYECTO 2 · SPORTSTECH CAMPAIGN ("Estadio de noche")
+     ========================================================= */
+  --st-night: #080e1a;
+  --st-night-deep: #050911;
+  --st-panel: #0e182b;
+  --st-panel-raised: #14223c;
+  --st-line: rgba(244, 246, 250, 0.14);
+  --st-line-strong: rgba(212, 164, 55, 0.42);
+
+  --st-team-blue: #0f3466;
+  --st-team-blue-bright: #1b4f96;
+  --st-team-gold: #d4a437;
+  --st-team-gold-bright: #f2c95c;
+  --st-electric: #39e58c;
+  --st-electric-dim: rgba(57, 229, 140, 0.16);
+  --st-alert: #e8554e;
+
+  --st-text: #f4f6fa;
+  --st-text-muted: #a6b4ca;
+
+  --font-st-display: 'Oswald Variable', 'Arial Narrow', Impact, sans-serif;
+  --font-st-body: 'Space Grotesk Variable', system-ui, -apple-system, sans-serif;
+  --font-st-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}

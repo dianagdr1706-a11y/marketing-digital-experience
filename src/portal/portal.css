@@ -1,0 +1,119 @@
+.portal-shell {
+  min-height: 100vh;
+  background: var(--bq-paper);
+  color: var(--bq-ink);
+  font-family: var(--font-bq-body);
+  display: flex;
+  flex-direction: column;
+}
+
+.portal-header {
+  padding: var(--sp-10) var(--sp-8) var(--sp-6);
+  border-bottom: 1px solid var(--bq-paper-rule);
+}
+
+.portal-kicker {
+  font-size: var(--ts-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bq-ink-muted);
+  display: block;
+  margin-bottom: var(--sp-2);
+}
+
+.portal-title {
+  margin: 0;
+  font-family: var(--font-bq-display);
+  font-size: var(--ts-2xl);
+  line-height: 1.08;
+  font-weight: 600;
+}
+
+.portal-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+.portal-panel {
+  padding: var(--sp-12) var(--sp-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-6);
+}
+
+.portal-panel--bq {
+  background: var(--bq-paper);
+  color: var(--bq-ink);
+  border-right: 1px solid var(--bq-paper-rule);
+}
+
+.portal-panel--bq h2 {
+  font-family: var(--font-bq-display);
+  font-size: var(--ts-3xl);
+  margin: 0;
+  line-height: 1.02;
+}
+
+.portal-panel--st {
+  background: var(--st-night);
+  color: var(--st-text);
+  font-family: var(--font-st-body);
+}
+
+.portal-panel--st h2 {
+  font-family: var(--font-st-display);
+  font-size: var(--ts-3xl);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+  line-height: 0.96;
+  color: var(--st-team-gold-bright);
+}
+
+.portal-panel-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--ts-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.portal-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-6);
+  border-radius: 4px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.18s ease;
+}
+
+.portal-cta:hover {
+  transform: translateY(-2px);
+}
+
+.portal-cta--bq {
+  background: var(--bq-ink);
+  color: var(--bq-paper);
+}
+
+.portal-cta--st {
+  background: var(--st-electric);
+  color: var(--st-night-deep);
+}
+
+@media (max-width: 820px) {
+  .portal-split {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-panel--bq {
+    border-right: 0;
+    border-bottom: 1px solid var(--bq-paper-rule);
+  }
+}
