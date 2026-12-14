@@ -75,6 +75,8 @@ export function ScorebugBar({
   kpis,
   presentationMode = false,
   onTogglePresentation,
+  onStepSlide,
+  slideIndicator,
 }) {
   const { reducedMotion, paused, togglePaused } = useMotion();
   const [soundOn, setSoundOn] = useState(() => soundEngine.isEnabled());
@@ -100,6 +102,10 @@ export function ScorebugBar({
   ];
 
   const stepSlide = (direction) => {
+    if (typeof onStepSlide === 'function') {
+      onStepSlide(direction);
+      return;
+    }
     const slides = Array.from(document.querySelectorAll('.st-broadcast-slide'));
     if (slides.length === 0) return;
     const viewportMid = window.innerHeight * 0.35;
@@ -123,7 +129,7 @@ export function ScorebugBar({
   };
 
   useEffect(() => {
-    if (!presentationMode) return undefined;
+    if (!presentationMode || typeof onStepSlide === 'function') return undefined;
     const onKeyDown = (event) => {
       const tag = event.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -206,6 +212,9 @@ export function ScorebugBar({
               >
                 <ChevronLeft size={16} aria-hidden="true" />
               </button>
+              {slideIndicator && (
+                <span className="st-scorebug-slide-count tabular-nums">{slideIndicator}</span>
+              )}
               <button
                 type="button"
                 onClick={() => stepSlide(1)}
