@@ -1,25 +1,275 @@
+/* ==========================================================================
+   Buyer Quest — Shell, Topbar, Level Stepper & Page-Turn Transitions
+   Tokens strictly from src/styles/tokens.css
+   ========================================================================== */
+
 .bq-shell {
   min-height: 100vh;
   background-color: var(--bq-paper);
   background-image:
     radial-gradient(rgba(29, 26, 22, 0.045) 1px, transparent 0),
-    linear-gradient(to bottom, transparent 31px, rgba(216, 206, 189, 0.35) 32px);
+    linear-gradient(to bottom, transparent 31px, rgba(216, 206, 189, 0.32) 32px);
   background-size: 24px 24px, 100% 32px;
   color: var(--bq-ink);
   font-family: var(--font-bq-body);
-}
-
-.bq-topbar {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--sp-4) var(--sp-6);
-  border-bottom: 1px solid var(--bq-paper-rule);
-  background: var(--bq-paper-elevated);
+  flex-direction: column;
 }
 
+/* Sticky Editorial Topbar (solid paper, zero glassmorphism) */
+.bq-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-6);
+  background-color: var(--bq-paper-elevated);
+  border-bottom: 1px solid var(--bq-paper-border);
+  box-shadow: 0 2px 0 rgba(29, 26, 22, 0.04);
+}
+
+.bq-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.bq-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--bq-ink);
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.bq-brand:hover {
+  border-color: var(--bq-paper-rule);
+  transform: translateY(-1px);
+}
+
+.bq-brand:focus-visible {
+  outline: 2px solid var(--bq-red-pen);
+  outline-offset: 2px;
+}
+
+.bq-brand__mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background-color: var(--bq-stage-reconocimiento);
+  border: 1px solid var(--bq-paper-border);
+  color: var(--bq-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bq-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.bq-brand__text strong {
+  font-family: var(--font-bq-display);
+  font-size: var(--ts-base);
+  font-weight: 600;
+  color: var(--bq-ink);
+}
+
+.bq-brand__text small {
+  font-size: 0.74rem;
+  color: var(--bq-ink-muted);
+}
+
+/* Level Stepper */
+.bq-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  overflow-x: auto;
+  padding: 2px;
+  max-width: 100%;
+}
+
+.bq-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--bq-paper-rule);
+  background-color: var(--bq-paper);
+  color: var(--bq-ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.bq-step-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--bq-ink-secondary);
+  color: var(--bq-ink);
+}
+
+.bq-step-pill:focus-visible {
+  outline: 2px solid var(--bq-red-pen);
+  outline-offset: 2px;
+}
+
+.bq-step-pill.is-done {
+  background-color: var(--step-tone, var(--bq-paper-alt));
+  border-color: var(--bq-paper-border);
+  color: var(--bq-ink);
+}
+
+.bq-step-pill.is-active {
+  background-color: var(--bq-ink);
+  border-color: var(--bq-ink);
+  color: var(--bq-paper-elevated);
+}
+
+.bq-step-pill__badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--bq-paper-alt);
+  color: var(--bq-ink);
+}
+
+.bq-step-pill.is-active .bq-step-pill__badge {
+  background-color: var(--bq-red-pen);
+  color: var(--bq-paper-elevated);
+}
+
+.bq-step-pill.is-done .bq-step-pill__badge {
+  background-color: var(--bq-ok);
+  color: var(--bq-paper-elevated);
+}
+
+/* Topbar Controls */
+.bq-topbar__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.bq-topbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--bq-paper-border);
+  background-color: var(--bq-paper);
+  color: var(--bq-ink);
+  font-size: var(--ts-xs);
+  font-weight: 600;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.bq-topbtn:hover {
+  transform: translateY(-1px);
+  border-color: var(--bq-ink);
+}
+
+.bq-topbtn:focus-visible {
+  outline: 2px solid var(--bq-red-pen);
+  outline-offset: 2px;
+}
+
+.bq-topbtn--ghost {
+  background-color: transparent;
+  border-color: var(--bq-paper-rule);
+}
+
+.bq-topbtn--active {
+  background-color: var(--bq-stage-fidelizacion);
+  border-color: var(--bq-gold-secret);
+  color: var(--bq-ink);
+}
+
+.bq-topbtn--sportstech {
+  background-color: var(--st-night);
+  border-color: var(--st-team-gold);
+  color: var(--st-team-gold-bright);
+}
+
+.bq-topbtn--sportstech:hover {
+  border-color: var(--st-electric);
+}
+
+/* Stage & Page-Turn Transition (transform + opacity ONLY) */
 .bq-stage {
-  max-width: 1200px;
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: var(--sp-8) var(--sp-6);
+  padding: var(--sp-6) var(--sp-6) var(--sp-16);
+}
+
+.bq-page-sheet {
+  animation: bq-sheet-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bq-shell--reduced .bq-page-sheet {
+  animation: none;
+}
+
+@keyframes bq-sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bq-page-sheet {
+    animation: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .bq-topbar {
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .bq-stepper {
+    order: 3;
+    width: 100%;
+    padding-top: var(--sp-2);
+    border-top: 1px dashed var(--bq-paper-rule);
+  }
+}
+
+@media (max-width: 640px) {
+  .bq-stage {
+    padding: var(--sp-4) var(--sp-3) var(--sp-12);
+  }
+
+  .bq-topbtn__label {
+    display: none;
+  }
 }

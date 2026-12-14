@@ -1,21 +1,387 @@
+/* ==========================================================================
+   SportsTech Campaign Experience — Broadcast Shell, Minute Nav & Presentation Dock
+   Tokens strictly from src/styles/tokens.css
+   ========================================================================== */
+
 .st-shell {
   min-height: 100vh;
   background-color: var(--st-night);
   color: var(--st-text);
   font-family: var(--font-st-body);
+  display: flex;
+  flex-direction: column;
 }
 
+/* Top Broadcast Utility Strip */
 .st-topbar {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  padding: var(--sp-4) var(--sp-6);
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-6);
+  background-color: var(--st-night-deep);
   border-bottom: 1px solid var(--st-line);
-  background: var(--st-night-deep);
 }
 
-.st-stage {
+.st-topbar__left,
+.st-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.st-topbar__brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.st-topbar__brand strong {
+  font-family: var(--font-st-display);
+  font-size: var(--ts-md);
+  letter-spacing: 0.08em;
+  color: var(--st-team-gold-bright);
+  text-transform: uppercase;
+}
+
+.st-topbar__brand span {
+  font-size: var(--ts-xs);
+  color: var(--st-text-muted);
+}
+
+.st-topbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 4px;
+  border: 1px solid var(--st-line);
+  background-color: var(--st-panel);
+  color: var(--st-text);
+  font-size: var(--ts-xs);
+  font-weight: 600;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.st-topbtn:hover {
+  transform: translateY(-1px);
+  border-color: var(--st-team-gold);
+}
+
+.st-topbtn:focus-visible {
+  outline: 2px solid var(--st-electric);
+  outline-offset: 2px;
+}
+
+.st-topbtn--bq {
+  background-color: var(--bq-paper);
+  border-color: var(--bq-paper-border);
+  color: var(--bq-ink);
+}
+
+.st-topbtn--bq:hover {
+  border-color: var(--bq-red-pen);
+}
+
+/* Quick-Jump Match Minute Pills (00', 15', 45', 60', 75', 90', FIN) */
+.st-quick-minutes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 2px 0;
+}
+
+.st-min-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 3px;
+  border: 1px solid var(--st-line);
+  background-color: var(--st-panel);
+  color: var(--st-text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.st-min-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--st-team-gold);
+  color: var(--st-text);
+}
+
+.st-min-chip:focus-visible {
+  outline: 2px solid var(--st-electric);
+  outline-offset: 2px;
+}
+
+.st-min-chip.is-active {
+  background-color: var(--st-team-blue);
+  border-color: var(--st-team-gold-bright);
+  color: var(--st-text);
+}
+
+.st-min-chip__time {
+  font-family: var(--font-st-mono);
+  font-weight: 700;
+  color: var(--st-team-gold-bright);
+}
+
+.st-min-chip.is-active .st-min-chip__time {
+  color: var(--st-electric);
+}
+
+.st-min-chip__caption {
+  font-size: 0.72rem;
+}
+
+/* Slide count inside ScorebugBar when Presentation Mode is active */
+.st-scorebug-slide-count {
+  font-family: var(--font-st-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--st-electric);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+/* Main Broadcast Flow */
+.st-main {
+  flex: 1;
+  width: 100%;
+}
+
+.st-slide-frame {
+  scroll-margin-top: 84px;
+}
+
+/* Diagonal Broadcast Team-Color Wipe Divider */
+.st-wipe-divider {
+  height: 10px;
+  width: 100%;
+  background: linear-gradient(
+    105deg,
+    var(--st-night-deep) 0%,
+    var(--st-team-blue) 32%,
+    var(--st-team-gold) 48%,
+    var(--st-team-blue-bright) 64%,
+    var(--st-night-deep) 100%
+  );
+  border-top: 1px solid var(--st-line);
+  border-bottom: 1px solid var(--st-line);
+}
+
+/* Presentation Mode framing */
+.st-shell--presentation .st-slide-frame {
+  min-height: calc(100vh - 88px);
+}
+
+/* Responsible Gaming & Hypothetical Compliance Footer */
+.st-compliance-footer {
+  background-color: var(--st-night-deep);
+  border-top: 2px solid var(--st-team-gold);
+  padding: var(--sp-6) var(--sp-6) var(--sp-10);
+}
+
+.st-shell--presentation .st-compliance-footer {
+  padding-bottom: 100px;
+}
+
+.st-compliance-footer__inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: var(--sp-8) var(--sp-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.st-compliance-footer__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 6px 12px;
+  border-radius: 4px;
+  background-color: var(--st-panel-raised);
+  border: 1px solid var(--st-team-gold);
+  color: var(--st-team-gold-bright);
+  font-size: var(--ts-xs);
+}
+
+.st-compliance-footer__inner p {
+  margin: 0;
+  font-size: var(--ts-xs);
+  color: var(--st-text-muted);
+  max-width: 68ch;
+  line-height: 1.5;
+}
+
+/* Presentation Mode Floating Dock (solid dark panel, zero glassmorphism) */
+.st-pres-dock {
+  position: fixed;
+  left: 50%;
+  bottom: var(--sp-4);
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  width: min(920px, calc(100vw - 24px));
+  padding: var(--sp-3) var(--sp-4);
+  background-color: var(--st-night-deep);
+  border: 2px solid var(--st-team-gold);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.st-pres-dock__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.st-pres-dock__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background-color: var(--st-electric);
+  color: var(--st-night-deep);
+  font-family: var(--font-st-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.st-pres-dock__counter {
+  font-family: var(--font-st-mono);
+  font-size: var(--ts-xs);
+  font-weight: 700;
+  color: var(--st-team-gold-bright);
+  white-space: nowrap;
+}
+
+.st-pres-dock__title {
+  font-size: var(--ts-xs);
+  color: var(--st-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-pres-dock__dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.st-pres-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 2px;
+  border: 1px solid var(--st-line-strong);
+  background-color: var(--st-panel-raised);
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.st-pres-dot:hover {
+  transform: scale(1.2);
+}
+
+.st-pres-dot.is-active {
+  background-color: var(--st-electric);
+  border-color: var(--st-electric);
+  transform: scale(1.15);
+}
+
+.st-pres-dock__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.st-pres-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--st-line);
+  background-color: var(--st-panel);
+  color: var(--st-text);
+  font-size: var(--ts-xs);
+  font-weight: 600;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.st-pres-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--st-team-gold);
+}
+
+.st-pres-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.st-pres-btn--primary {
+  background-color: var(--st-team-gold);
+  border-color: var(--st-team-gold-bright);
+  color: var(--st-night-deep);
+}
+
+.st-pres-btn--close {
+  padding: 6px 8px;
+}
+
+@media (max-width: 960px) {
+  .st-topbar {
+    padding: var(--sp-2) var(--sp-4);
+  }
+
+  .st-topbar__brand span {
+    display: none;
+  }
+
+  .st-min-chip__caption {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .st-pres-dock {
+    padding: var(--sp-2) var(--sp-3);
+    gap: var(--sp-2);
+  }
+
+  .st-pres-dock__dots {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .st-topbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .st-quick-minutes {
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+
+  .st-topbar__brand {
+    display: none;
+  }
 }
