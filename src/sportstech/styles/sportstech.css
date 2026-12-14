@@ -368,3 +368,20 @@
     display: none;
   }
 }
+
+@media (max-width: 720px) {
+  .st-topbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .st-quick-minutes {
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+
+  .st-topbar__brand {
+    display: none;
+  }
+}
